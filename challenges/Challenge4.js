@@ -17,23 +17,23 @@
 /// </summary>
 /// <param name="propertyPrice">The price of the property purchased</param>
 /// <returns>Total stamp duty</returns>
+
+const TAX_BRACKETS = [
+    // { tax: 0, start: 0, end: 300001 },
+    { rate: 0.05, start: 300001, end: 925000 },
+    { rate: 0.10, start: 925001, end: 1500000 },
+    { rate: 0.12, start: 1500001, end: Number.MAX_VALUE }
+];
+
 function StampDuty(propertyPrice) {
-    if (propertyPrice <= 300001)
-        return 0;
-
-    var startingValueForTax = propertyPrice;
-    var tax = 0;
-
-    if (startingValueForTax > 1500000) {
-        throw new NotImplementedException();
-    }
-
-    if (startingValueForTax > 925000) {
-        throw new NotImplementedException();
-    }
-
-    if (startingValueForTax > 300000) {
-        throw new NotImplementedException();
+    let tax = 0;
+    
+    for(const bracket of TAX_BRACKETS) {
+        if(propertyPrice >= bracket.start) {
+            // Clamp the taxable value to the bracket range
+            let taxable = Math.min(propertyPrice - bracket.start, bracket.end - bracket.start);
+            tax += taxable * bracket.rate;
+        }
     }
 
     return Math.round(tax);

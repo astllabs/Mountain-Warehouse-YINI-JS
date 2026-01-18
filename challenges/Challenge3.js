@@ -17,15 +17,27 @@ class SalesItem {
 /// <param name="sales">The array of sales items (class SalesItem, see above declaration)</param>
 /// <returns>The branch with the best performing sales</returns>
 function CalculateBestBranch(sales) {
-    var branchSales = { key: "", value: 0 };
+    // Assuming 'sales' contains only sales that year 
+    
+    // Create a map from sales, with 'branch' as the key and total summed sales as the value
+    const revenue = new Map();
 
-    // Implement your code here
-    throw new NotImplementedException();
+    for(const sale of sales) {
+        const { branch, totalSales: amount } = sale;
+        console.log(branch, amount)
 
-    // TODO: order branchSales by value, highest first
-    // TODO: return the key of the highest value
-    const highestValue = 0;
-    return highestValue;
+        // Branch already exists in the map so sum revenue
+        if(revenue.has(branch)) {
+            revenue.set(branch, revenue.get(branch) + amount);
+        } else {
+            revenue.set(branch, amount);
+        }
+    }
+
+    // With the total revenue per branch known, find the branch with the highest revenue
+    const [branchName] = [...revenue.entries()].reduce((a, e) => e[1] > a[1] ? e : a);
+    
+    return branchName;
 }
 
 module.exports = { CalculateBestBranch, SalesItem };

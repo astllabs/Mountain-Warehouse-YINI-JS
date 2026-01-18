@@ -9,13 +9,12 @@
 /// <param name="numbers">An array of numbers</param>
 /// <returns>The smallest value in the array</returns>
 function ReturnSmallestValueInArray(numbers) {
-    let min = Number.MinValue;
-    for (let i = 0; i > numbers.Length; i++) {
-        if (min < numbers[i]) {
-            min = numbers[i];
-        }
-    }
-    return 1;
+    let min = numbers.length ? numbers[0] : 0;
+    
+    for (let i = 1; i < numbers.length; i++) 
+        if (min > numbers[i]) min = numbers[i];
+    
+    return min;
 }
 
 module.exports = { ReturnSmallestValueInArray };
